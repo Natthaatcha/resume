@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Academic Resume - Ultra Dynamic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Floating Profile */
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      .float {
+        animation: float 3s ease-in-out infinite;
+        box-shadow: 0 0 20px rgba(100, 100, 100, 0.2);
+        transition: 0.3s;
+      }
+
+      /* Animated Gradient Text */
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      .animated-gradient {
+        background: linear-gradient(90deg, #111 0%, #555 50%, #111 100%);
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: gradientShift 4s ease infinite;
+      }
+
+      /* Scroll Fade / Slide */
+      .fade-slide {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.8s ease-out;
+      }
+      .fade-slide.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Card Hover */
+      .hover-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* Project Overlay */
+      .project-card {
+        position: relative;
+        overflow: hidden;
+      }
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1rem;
+        text-transform: uppercase;
+      }
+      .project-card:hover .project-overlay {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 font-sans text-gray-900">
+    <!-- Hero / About -->
+    <section class="w-full py-20">
+      <div class="max-w-6xl mx-auto px-6 text-center">
+        <img
+          src="profile.jpg"
+          alt="Profile"
+          class="w-44 h-44 mx-auto rounded-full float mb-6 object-cover"
+        />
+        <h1 class="text-4xl font-extrabold uppercase mb-2 animated-gradient">
+          Natthaatcha Khongchaem
+        </h1>
+        <p class="text-gray-700 text-lg mb-4 fade-slide">Junior Data Analyst</p>
+        <p
+          class="text-gray-600 max-w-2xl mx-auto leading-relaxed mb-6 fade-slide"
+        >
+          Mathematics with Computer Science student with a strong foundation in
+          mathematics, statistics, and data analysis. Passionate about turning
+          data into actionable insights.
+        </p>
+        <a
+          href="#contact"
+          class="inline-block px-6 py-3 bg-gray-900 text-white rounded-lg uppercase font-medium hover:bg-gray-700 hover:shadow-xl transition-all duration-300 fade-slide"
+        >
+          Contact Me
+        </a>
+      </div>
+    </section>
+
+    <!-- Education & Highlights -->
+    <section class="max-w-6xl mx-auto px-6 py-12 grid md:grid-cols-2 gap-6">
+      <div class="fade-slide">
+        <div class="border border-gray-300 rounded-xl p-6 hover-card">
+          <h2 class="text-xl font-bold uppercase mb-3 animated-gradient">
+            Education & Courses
+          </h2>
+          <h3 class="font-semibold text-gray-800">
+            B.Sc. in Mathematics & Computer Science
+          </h3>
+          <p class="text-gray-600 mb-2">KMUTNB</p>
+          <span class="inline-block px-2 py-1 text-xs bg-gray-200 rounded"
+            >In progress (2023 — Present)</span
+          >
+          <div class="flex flex-wrap gap-2 mt-3 text-xs text-gray-700">
+            <span class="px-2 py-1 bg-gray-200 rounded">Data Mining</span>
+            <span class="px-2 py-1 bg-gray-200 rounded">Numerical Methods</span>
+            <span class="px-2 py-1 bg-gray-200 rounded"
+              >Mathematics for AI</span
+            >
+          </div>
+        </div>
+      </div>
+      <div class="fade-slide">
+        <div class="border border-gray-300 rounded-xl p-6 hover-card">
+          <h2 class="text-xl font-bold uppercase mb-3 animated-gradient">
+            Highlights
+          </h2>
+          <ul class="list-disc ml-5 space-y-2 text-gray-700 text-sm">
+            <li>
+              <b>Analytical Core:</b> Probability, statistics, linear algebra
+            </li>
+            <li><b>Tooling:</b> Python, SQL, Excel/Sheets, Power BI</li>
+            <li>
+              <b>Communication:</b> Storytelling with dashboards and concise
+              write-ups
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="max-w-6xl mx-auto px-6 py-12">
+      <h2
+        class="text-2xl font-bold uppercase text-center mb-8 animated-gradient fade-slide"
+      >
+        Skills
+      </h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="fade-slide">
+          <div
+            class="border border-gray-300 rounded-xl p-6 text-center hover-card"
+          >
+            <h3 class="font-semibold mb-2 uppercase">Programming</h3>
+            <p class="text-gray-700 text-sm">Python, R, SQL, C#</p>
+          </div>
+        </div>
+        <div class="fade-slide">
+          <div
+            class="border border-gray-300 rounded-xl p-6 text-center hover-card"
+          >
+            <h3 class="font-semibold mb-2 uppercase">Data Tools</h3>
+            <p class="text-gray-700 text-sm">
+              Pandas, Numpy, scikit-learn, Excel, MongoDB
+            </p>
+          </div>
+        </div>
+        <div class="fade-slide">
+          <div
+            class="border border-gray-300 rounded-xl p-6 text-center hover-card"
+          >
+            <h3 class="font-semibold mb-2 uppercase">Visualization</h3>
+            <p class="text-gray-700 text-sm">
+              Power BI, Looker Studio, Matplotlib, Seaborn
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="max-w-6xl mx-auto px-6 py-12 bg-gray-50">
+      <h2
+        class="text-2xl font-bold uppercase text-center mb-8 animated-gradient fade-slide"
+      >
+        Selected Projects
+      </h2>
+      <div class="flex justify-center gap-6">
+        <div class="fade-slide">
+          <div class="border border-gray-300 rounded-xl p-8 hover-card">
+            <h3 class="font-semibold mb-2 text-gray-900 uppercase text-center">
+              University Project - Online Food Ordering System
+            </h3>
+            <p class="text-gray-700 text-sm text-center">
+              Built backend services for an online food ordering system using C#
+              .NET Core. Implemented features such as user registration, food
+              ordering, and order tracking. Deployed the system on Azure Cloud
+              for testing and demonstration.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resume Image -->
+    <section class="max-w-6xl mx-auto px-6 py-12 bg-gray-50">
+      <h2
+        class="text-2xl font-bold uppercase text-center mb-8 animated-gradient fade-slide"
+      >
+        Resume Image
+      </h2>
+      <div class="flex justify-center">
+        <div
+          class="border border-gray-300 rounded-xl p-6 text-center hover-card cursor-pointer fade-slide"
+          id="resumeCard"
+        >
+          <h3 class="font-semibold mb-4 text-gray-900 uppercase">My Resume</h3>
+          <img
+            src="Natthaatcha_Resume.jpg"
+            alt="Resume Image"
+            class="w-full h-auto rounded shadow-md object-cover"
+            id="resumeImg"
+          />
+          <p class="text-gray-700 text-sm mt-4">
+            Click the image to view full size.
+          </p>
+          <!-- Download Button -->
+          <a
+            href="Natthaatcha_Resume.jpg"
+            download="Natthaatcha_Resume.jpg"
+            class="inline-block mt-4 px-6 py-2 bg-gray-900 text-white rounded-lg uppercase font-medium hover:bg-gray-700 hover:shadow-xl transition-all duration-300"
+          >
+            Download Resume
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50"
+    >
+      <img
+        id="lightboxImg"
+        src=""
+        alt="Resume Full"
+        class="max-w-4xl max-h-full rounded shadow-lg"
+      />
+    </div>
+
+    <script>
+      const resumeImg = document.getElementById("resumeImg");
+      const resumeCard = document.getElementById("resumeCard");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+
+      resumeImg.addEventListener("click", () => {
+        lightboxImg.src = resumeImg.src;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      });
+      resumeCard.addEventListener("click", () => {
+        lightboxImg.src = resumeImg.src;
+        lightbox.classList.remove("hidden");
+        lightbox.classList.add("flex");
+      });
+      lightbox.addEventListener("click", () => {
+        lightbox.classList.add("hidden");
+        lightbox.classList.remove("flex");
+      });
+
+      // Scroll Fade / Slide
+      const faders = document.querySelectorAll(".fade-slide");
+      const appearOptions = { threshold: 0.3, rootMargin: "0px 0px -50px 0px" };
+      const appearOnScroll = new IntersectionObserver(function (
+        entries,
+        observer
+      ) {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        });
+      },
+      appearOptions);
+      faders.forEach((fader) => appearOnScroll.observe(fader));
+    </script>
+
+    <!-- Contact -->
+    <section id="contact" class="max-w-6xl mx-auto px-6 py-12">
+      <h2
+        class="text-2xl font-bold uppercase text-center mb-8 animated-gradient"
+      >
+        Contact
+      </h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div>
+          <div
+            class="border border-gray-300 rounded-xl p-6 text-center hover-card"
+          >
+            <h3 class="font-semibold mb-2 uppercase">Email</h3>
+            <p class="text-gray-700 font-medium">
+              <a
+                href="mailto:natthaatchakhongchaem04@gmail.com"
+                class="hover:underline"
+                >natthaatchakhongchaem04@gmail.com</a
+              >
+            </p>
+          </div>
+        </div>
+        <div>
+          <div
+            class="border border-gray-300 rounded-xl p-6 text-center hover-card"
+          >
+            <h3 class="font-semibold mb-2 uppercase">Phone</h3>
+            <p class="text-gray-700 font-medium">
+              <a href="tel:+66624175419" class="hover:underline"
+                >+66 62 417 5419</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="w-full bg-gray-900 text-gray-200 py-4 text-center">
+      <p class="text-sm">© 2025 Natthaatcha Khongchaem | Junior Data Analyst</p>
+    </footer>
+  </body>
+</html>
